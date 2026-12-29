@@ -1,4 +1,8 @@
 using habitpalAPI.Data;
+using habitpalAPI.Repositories;
+using habitpalAPI.Repositories.Interfaces;
+using habitpalAPI.Services;
+using habitpalAPI.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +11,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<HabitPalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IAiHabitNoteRepository, AiHabitNoteRepository>();
+builder.Services.AddScoped<IAiHabitNoteService, AiHabitNoteService>();
+builder.Services.AddScoped<IModelingActivityRepository, ModelingActivityRepository>();
+builder.Services.AddScoped<IModelingActivityService, ModelingActivityService>();
+
+// Let the frontend call the API from the browser.
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy => policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -19,8 +33,13 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+else
+{
+    // Skipped in development, where the frontend calls the API over http and browsers reject redirected CORS preflights.
+    app.UseHttpsRedirection();
+}
 
-app.UseHttpsRedirection();
+app.UseCors();
 
 app.UseAuthorization();
 
