@@ -23,5 +23,6 @@ publish/
 *.nupkg
 
 # Local secrets
+*.publishSettings
 .env
 appsettings.Local.json
