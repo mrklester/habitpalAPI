@@ -5,15 +5,15 @@ using habitpalAPI.Services.Interfaces;
 
 namespace habitpalAPI.Services;
 
-public class AiHabitNoteService(IAiHabitNoteRepository repository) : IAiHabitNoteService
+public class AiService(IAiRepository repository) : IAiService
 {
-    public async Task<List<AiHabitNoteDto>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<List<AiHabitNoteDto>> GetNotesAsync(CancellationToken cancellationToken)
     {
-        var notes = await repository.GetAllAsync(cancellationToken);
+        var notes = await repository.GetNotesAsync(cancellationToken);
         return notes.Select(ToDto).ToList();
     }
 
-    public async Task<AiHabitNoteDto> CreateAsync(CreateAiHabitNoteRequest request, CancellationToken cancellationToken)
+    public async Task<AiHabitNoteDto> CreateNoteAsync(CreateAiHabitNoteRequest request, CancellationToken cancellationToken)
     {
         // CreatedAt is left unset so the database fills it in.
         var note = new AiHabitNote
@@ -22,7 +22,7 @@ public class AiHabitNoteService(IAiHabitNoteRepository repository) : IAiHabitNot
             Description = request.Description.Trim()
         };
 
-        return ToDto(await repository.AddAsync(note, cancellationToken));
+        return ToDto(await repository.AddNoteAsync(note, cancellationToken));
     }
 
     // SQL Server doesn't store the time zone, so mark the date as UTC for the frontend.

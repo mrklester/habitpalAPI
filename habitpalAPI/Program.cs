@@ -12,10 +12,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<HabitPalDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped<IAiHabitNoteRepository, AiHabitNoteRepository>();
-builder.Services.AddScoped<IAiHabitNoteService, AiHabitNoteService>();
-builder.Services.AddScoped<IModelingActivityRepository, ModelingActivityRepository>();
-builder.Services.AddScoped<IModelingActivityService, ModelingActivityService>();
+builder.Services.AddScoped<IAiRepository, AiRepository>();
+builder.Services.AddScoped<IAiService, AiService>();
+builder.Services.AddScoped<IModelingRepository, ModelingRepository>();
+builder.Services.AddScoped<IModelingService, ModelingService>();
 
 // Let the frontend call the API from the browser.
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];

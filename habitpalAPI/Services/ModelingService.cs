@@ -5,15 +5,15 @@ using habitpalAPI.Services.Interfaces;
 
 namespace habitpalAPI.Services;
 
-public class ModelingActivityService(IModelingActivityRepository repository) : IModelingActivityService
+public class ModelingService(IModelingRepository repository) : IModelingService
 {
-    public async Task<List<ModelingActivityDto>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<List<ModelingActivityDto>> GetActivitiesAsync(CancellationToken cancellationToken)
     {
-        var activities = await repository.GetAllAsync(cancellationToken);
+        var activities = await repository.GetActivitiesAsync(cancellationToken);
         return activities.Select(ToDto).ToList();
     }
 
-    public async Task<ModelingActivityDto> CreateAsync(CreateModelingActivityRequest request, CancellationToken cancellationToken)
+    public async Task<ModelingActivityDto> CreateActivityAsync(CreateModelingActivityRequest request, CancellationToken cancellationToken)
     {
         // CreatedAt is left unset so the database fills it in.
         var activity = new ModelingActivity
@@ -23,7 +23,7 @@ public class ModelingActivityService(IModelingActivityRepository repository) : I
             ActivityDate = request.Date!.Value
         };
 
-        return ToDto(await repository.AddAsync(activity, cancellationToken));
+        return ToDto(await repository.AddActivityAsync(activity, cancellationToken));
     }
 
     private static ModelingActivityDto ToDto(ModelingActivity activity) =>
