@@ -14,6 +14,8 @@ builder.Services.AddDbContext<HabitPalDbContext>(options =>
 
 builder.Services.AddScoped<IAiHabitNoteRepository, AiHabitNoteRepository>();
 builder.Services.AddScoped<IAiHabitNoteService, AiHabitNoteService>();
+builder.Services.AddScoped<IModelingActivityRepository, ModelingActivityRepository>();
+builder.Services.AddScoped<IModelingActivityService, ModelingActivityService>();
 
 // Let the frontend call the API from the browser.
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
