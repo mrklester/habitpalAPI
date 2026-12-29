@@ -1,0 +1,65 @@
+name: Publish API
+
+on:
+  push:
+    branches: [main, master]
+    # Changes to other files, such as skills, don't need a publish.
+    paths:
+      - "habitpalAPI/**"
+      - ".github/workflows/publish-api.yml"
+  # Adds a "Run workflow" button in the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs one publish at a time.
+concurrency:
+  group: publish-api
+  cancel-in-progress: false
+
+env:
+  SITE: site122832
+  SERVER: https://site122832.siteasp.net:8172/msdeploy.axd
+  API_URL: https://habitpalapi.flyasp.net
+
+jobs:
+  publish:
+    # Web Deploy, the tool that uploads the files, only runs on Windows.
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet publish habitpalAPI/habitpalAPI.csproj --configuration Release --output publish
+
+      - name: Upload to MonsterASP.NET
+        env:
+          # From the website's Deploy page. Set it in Settings > Secrets and variables > Actions > Secrets.
+          PASSWORD: ${{ secrets.WEB_DEPLOY_PASSWORD }}
+        run: |
+          if (-not $env:PASSWORD) { throw "Add the WEB_DEPLOY_PASSWORD secret first." }
+
+          # Stops the API during the upload so its files aren't locked, and keeps extra files on the server.
+          & "$env:ProgramFiles\IIS\Microsoft Web Deploy V3\msdeploy.exe" `
+            -verb:sync `
+            "-source:contentPath='$env:GITHUB_WORKSPACE\publish'" `
+            "-dest:contentPath='$env:SITE',computerName='${env:SERVER}?site=$env:SITE',userName='$env:SITE',password='$env:PASSWORD',authType='Basic'" `
+            -enableRule:AppOffline `
+            -enableRule:DoNotDeleteRule `
+            -retryAttempts:3
+
+      - name: Check that the API is running
+        run: |
+          # A 401 means the API started and is asking for a login.
+          foreach ($attempt in 1..6) {
+            $status = curl.exe --silent --max-time 30 --output NUL --write-out "%{http_code}" "$env:API_URL/api/ai/notes"
+            Write-Host "Attempt ${attempt}: $status"
+            if ($status -eq "401") { exit 0 }
+            Start-Sleep -Seconds 10
+          }
+          throw "The API didn't start. Check its logs in the MonsterASP.NET Control Panel."
