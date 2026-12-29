@@ -14,4 +14,6 @@ public partial class SpiritualNote
     public string Description { get; set; } = null!;
 
     public DateTime CreatedAt { get; set; }
+
+    public byte Impact { get; set; }
 }

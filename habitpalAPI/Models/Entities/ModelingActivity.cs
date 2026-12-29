@@ -14,4 +14,6 @@ public partial class ModelingActivity
     public DateOnly ActivityDate { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public byte Impact { get; set; }
 }

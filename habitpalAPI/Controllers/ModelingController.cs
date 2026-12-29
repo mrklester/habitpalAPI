@@ -18,4 +18,11 @@ public class ModelingController(IModelingService service) : ControllerBase
         var activity = await service.CreateActivityAsync(request, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, activity);
     }
+
+    [HttpPut("activities/{id:int}")]
+    public async Task<ActionResult<ModelingActivityDto>> UpdateActivity(int id, UpdateModelingActivityRequest request, CancellationToken cancellationToken)
+    {
+        var activity = await service.UpdateActivityAsync(id, request, cancellationToken);
+        return activity is null ? NotFound() : activity;
+    }
 }

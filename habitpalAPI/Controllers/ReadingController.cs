@@ -32,4 +32,11 @@ public class ReadingController(IReadingService service) : ControllerBase
         var note = await service.CreateNoteAsync(bookId, request, cancellationToken);
         return note is null ? NotFound() : StatusCode(StatusCodes.Status201Created, note);
     }
+
+    [HttpPut("books/{bookId:int}/notes/{id:int}")]
+    public async Task<ActionResult<BookNoteDto>> UpdateNote(int bookId, int id, UpdateBookNoteRequest request, CancellationToken cancellationToken)
+    {
+        var note = await service.UpdateNoteAsync(bookId, id, request, cancellationToken);
+        return note is null ? NotFound() : note;
+    }
 }

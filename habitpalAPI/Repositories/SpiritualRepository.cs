@@ -20,4 +20,17 @@ public class SpiritualRepository(HabitPalDbContext context) : ISpiritualReposito
         await context.SaveChangesAsync(cancellationToken);
         return note;
     }
+
+    public async Task<SpiritualNote?> UpdateNoteAsync(int id, string category, string title, string description, byte impact, CancellationToken cancellationToken)
+    {
+        var note = await context.SpiritualNotes.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (note is null) return null;
+
+        note.Category = category;
+        note.Title = title;
+        note.Description = description;
+        note.Impact = impact;
+        await context.SaveChangesAsync(cancellationToken);
+        return note;
+    }
 }

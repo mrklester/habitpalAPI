@@ -13,4 +13,7 @@ public interface IReadingRepository
     Task<List<BookNote>> GetNotesAsync(int bookId, CancellationToken cancellationToken);
 
     Task<BookNote> AddNoteAsync(BookNote note, CancellationToken cancellationToken);
+
+    /// <summary>Returns null when the note doesn't exist.</summary>
+    Task<BookNote?> UpdateNoteAsync(int bookId, int id, string title, string description, byte impact, CancellationToken cancellationToken);
 }
