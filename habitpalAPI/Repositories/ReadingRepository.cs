@@ -38,4 +38,16 @@ public class ReadingRepository(HabitPalDbContext context) : IReadingRepository
         await context.SaveChangesAsync(cancellationToken);
         return note;
     }
+
+    public async Task<BookNote?> UpdateNoteAsync(int bookId, int id, string title, string description, byte impact, CancellationToken cancellationToken)
+    {
+        var note = await context.BookNotes.SingleOrDefaultAsync(item => item.Id == id && item.BookId == bookId, cancellationToken);
+        if (note is null) return null;
+
+        note.Title = title;
+        note.Description = description;
+        note.Impact = impact;
+        await context.SaveChangesAsync(cancellationToken);
+        return note;
+    }
 }

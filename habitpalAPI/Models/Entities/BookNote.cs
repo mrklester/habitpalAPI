@@ -15,5 +15,7 @@ public partial class BookNote
 
     public DateTime CreatedAt { get; set; }
 
+    public byte Impact { get; set; }
+
     public virtual Book Book { get; set; } = null!;
 }

@@ -13,4 +13,7 @@ public interface IReadingService
 
     /// <summary>Returns null when the book doesn't exist.</summary>
     Task<BookNoteDto?> CreateNoteAsync(int bookId, CreateBookNoteRequest request, CancellationToken cancellationToken);
+
+    /// <summary>Returns null when the note doesn't exist.</summary>
+    Task<BookNoteDto?> UpdateNoteAsync(int bookId, int id, UpdateBookNoteRequest request, CancellationToken cancellationToken);
 }

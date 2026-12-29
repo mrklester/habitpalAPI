@@ -18,4 +18,11 @@ public class SpiritualController(ISpiritualService service) : ControllerBase
         var note = await service.CreateNoteAsync(request, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, note);
     }
+
+    [HttpPut("notes/{id:int}")]
+    public async Task<ActionResult<SpiritualNoteDto>> UpdateNote(int id, UpdateSpiritualNoteRequest request, CancellationToken cancellationToken)
+    {
+        var note = await service.UpdateNoteAsync(id, request, cancellationToken);
+        return note is null ? NotFound() : note;
+    }
 }

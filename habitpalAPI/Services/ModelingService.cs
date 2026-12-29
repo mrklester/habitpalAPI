@@ -20,12 +20,19 @@ public class ModelingService(IModelingRepository repository) : IModelingService
         {
             ActivityType = request.Type.Trim(),
             Description = request.Drill.Trim(),
-            ActivityDate = request.Date!.Value
+            ActivityDate = request.Date!.Value,
+            Impact = request.Impact
         };
 
         return ToDto(await repository.AddActivityAsync(activity, cancellationToken));
     }
 
+    public async Task<ModelingActivityDto?> UpdateActivityAsync(int id, UpdateModelingActivityRequest request, CancellationToken cancellationToken)
+    {
+        var activity = await repository.UpdateActivityAsync(id, request.Type.Trim(), request.Drill.Trim(), request.Date!.Value, request.Impact, cancellationToken);
+        return activity is null ? null : ToDto(activity);
+    }
+
     private static ModelingActivityDto ToDto(ModelingActivity activity) =>
-        new(activity.Id, activity.ActivityType, activity.Description, activity.ActivityDate);
+        new(activity.Id, activity.ActivityType, activity.Description, activity.ActivityDate, activity.Impact);
 }

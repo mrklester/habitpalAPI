@@ -43,15 +43,22 @@ public class ReadingService(IReadingRepository repository) : IReadingService
         {
             BookId = bookId,
             Title = request.Title.Trim(),
-            Description = request.Description.Trim()
+            Description = request.Description.Trim(),
+            Impact = request.Impact
         };
 
         return ToDto(await repository.AddNoteAsync(note, cancellationToken));
+    }
+
+    public async Task<BookNoteDto?> UpdateNoteAsync(int bookId, int id, UpdateBookNoteRequest request, CancellationToken cancellationToken)
+    {
+        var note = await repository.UpdateNoteAsync(bookId, id, request.Title.Trim(), request.Description.Trim(), request.Impact, cancellationToken);
+        return note is null ? null : ToDto(note);
     }
 
     private static BookDto ToDto(Book book) => new(book.Id, book.Title, book.Author, book.LastPage);
 
     // SQL Server doesn't store the time zone, so mark the date as UTC for the frontend.
     private static BookNoteDto ToDto(BookNote note) =>
-        new(note.Id, note.Title, note.Description, DateTime.SpecifyKind(note.CreatedAt, DateTimeKind.Utc));
+        new(note.Id, note.Title, note.Description, DateTime.SpecifyKind(note.CreatedAt, DateTimeKind.Utc), note.Impact);
 }

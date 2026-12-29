@@ -15,4 +15,7 @@ public class CreateModelingActivityRequest
     // Nullable so a missing date is rejected instead of being saved as 0001-01-01.
     [Required]
     public DateOnly? Date { get; set; }
+
+    [Range(0, 5)]
+    public byte Impact { get; set; }
 }

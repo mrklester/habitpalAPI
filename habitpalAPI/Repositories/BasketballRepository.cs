@@ -20,4 +20,17 @@ public class BasketballRepository(HabitPalDbContext context) : IBasketballReposi
         await context.SaveChangesAsync(cancellationToken);
         return activity;
     }
+
+    public async Task<BasketballActivity?> UpdateActivityAsync(int id, string activityType, string description, DateOnly activityDate, byte impact, CancellationToken cancellationToken)
+    {
+        var activity = await context.BasketballActivities.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (activity is null) return null;
+
+        activity.ActivityType = activityType;
+        activity.Description = description;
+        activity.ActivityDate = activityDate;
+        activity.Impact = impact;
+        await context.SaveChangesAsync(cancellationToken);
+        return activity;
+    }
 }
