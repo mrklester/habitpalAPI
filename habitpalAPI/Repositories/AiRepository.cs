@@ -20,4 +20,15 @@ public class AiRepository(HabitPalDbContext context) : IAiRepository
         await context.SaveChangesAsync(cancellationToken);
         return note;
     }
+
+    public async Task<AiHabitNote?> UpdateNoteAsync(int id, string title, string description, CancellationToken cancellationToken)
+    {
+        var note = await context.AiHabitNotes.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (note is null) return null;
+
+        note.Title = title;
+        note.Description = description;
+        await context.SaveChangesAsync(cancellationToken);
+        return note;
+    }
 }

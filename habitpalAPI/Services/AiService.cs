@@ -25,6 +25,12 @@ public class AiService(IAiRepository repository) : IAiService
         return ToDto(await repository.AddNoteAsync(note, cancellationToken));
     }
 
+    public async Task<AiHabitNoteDto?> UpdateNoteAsync(int id, UpdateAiHabitNoteRequest request, CancellationToken cancellationToken)
+    {
+        var note = await repository.UpdateNoteAsync(id, request.Title.Trim(), request.Description.Trim(), cancellationToken);
+        return note is null ? null : ToDto(note);
+    }
+
     // SQL Server doesn't store the time zone, so mark the date as UTC for the frontend.
     private static AiHabitNoteDto ToDto(AiHabitNote note) =>
         new(note.Id, note.Title, note.Description, DateTime.SpecifyKind(note.CreatedAt, DateTimeKind.Utc));
