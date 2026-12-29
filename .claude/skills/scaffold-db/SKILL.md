@@ -36,7 +36,8 @@ dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnection" Microsof
 ## If it fails
 
 - `dotnet ef` not found: ask the user before running `dotnet tool install --global dotnet-ef`.
-- Build failed: run `dotnet build` to see the errors. If an entity changed or was removed, show the user which code still uses it.
+- Build failed because `habitpalAPI.exe` is locked: the API is running. Do not stop it. If no C# code changed since it was started, run the scaffold again with `--no-build`; otherwise ask the user to stop the API.
+- Build failed for another reason: run `dotnet build` to see the errors. If an entity changed or was removed, show the user which code still uses it.
 - Cannot connect: report the error. Do not change the connection string.
 
 ## After scaffolding
