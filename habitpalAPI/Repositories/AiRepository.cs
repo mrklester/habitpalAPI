@@ -5,16 +5,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace habitpalAPI.Repositories;
 
-public class AiHabitNoteRepository(HabitPalDbContext context) : IAiHabitNoteRepository
+public class AiRepository(HabitPalDbContext context) : IAiRepository
 {
-    public Task<List<AiHabitNote>> GetAllAsync(CancellationToken cancellationToken) =>
+    public Task<List<AiHabitNote>> GetNotesAsync(CancellationToken cancellationToken) =>
         context.AiHabitNotes
             .AsNoTracking()
             .OrderByDescending(note => note.CreatedAt)
             .ThenByDescending(note => note.Id)
             .ToListAsync(cancellationToken);
 
-    public async Task<AiHabitNote> AddAsync(AiHabitNote note, CancellationToken cancellationToken)
+    public async Task<AiHabitNote> AddNoteAsync(AiHabitNote note, CancellationToken cancellationToken)
     {
         context.AiHabitNotes.Add(note);
         await context.SaveChangesAsync(cancellationToken);
