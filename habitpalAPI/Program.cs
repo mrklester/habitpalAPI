@@ -16,6 +16,12 @@ builder.Services.AddScoped<IAiRepository, AiRepository>();
 builder.Services.AddScoped<IAiService, AiService>();
 builder.Services.AddScoped<IModelingRepository, ModelingRepository>();
 builder.Services.AddScoped<IModelingService, ModelingService>();
+builder.Services.AddScoped<IBasketballRepository, BasketballRepository>();
+builder.Services.AddScoped<IBasketballService, BasketballService>();
+builder.Services.AddScoped<ISpiritualRepository, SpiritualRepository>();
+builder.Services.AddScoped<ISpiritualService, SpiritualService>();
+builder.Services.AddScoped<IReadingRepository, ReadingRepository>();
+builder.Services.AddScoped<IReadingService, ReadingService>();
 
 // Let the frontend call the API from the browser.
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
