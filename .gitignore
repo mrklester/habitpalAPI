@@ -1,0 +1,27 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results and logs
+[Tt]est[Rr]esult*/
+*.log
+
+# NuGet
+*.nupkg
+
+# Local secrets
+.env
+appsettings.Local.json
