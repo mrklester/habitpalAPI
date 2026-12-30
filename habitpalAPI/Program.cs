@@ -34,6 +34,8 @@ builder.Services.AddScoped<IHabitRepository, HabitRepository>();
 builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddScoped<ITodayRepository, TodayRepository>();
 builder.Services.AddScoped<ITodayService, TodayService>();
+builder.Services.AddScoped<IGoalRepository, GoalRepository>();
+builder.Services.AddScoped<IGoalService, GoalService>();
 
 // The API won't start until the login is set up, so it can't be published without one.
 builder.Services.AddOptions<LoginOptions>()

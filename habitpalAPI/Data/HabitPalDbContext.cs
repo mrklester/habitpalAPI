@@ -22,6 +22,8 @@ public partial class HabitPalDbContext : DbContext
 
     public virtual DbSet<HabitActivity> HabitActivities { get; set; }
 
+    public virtual DbSet<HabitGoal> HabitGoals { get; set; }
+
     public virtual DbSet<HabitNote> HabitNotes { get; set; }
 
     public virtual DbSet<ModelingActivity> ModelingActivities { get; set; }
@@ -81,6 +83,14 @@ public partial class HabitPalDbContext : DbContext
                 .HasDefaultValueSql("(sysutcdatetime())", "DF_HabitActivities_CreatedAt");
             entity.Property(e => e.Description).HasMaxLength(200);
             entity.Property(e => e.HabitSlug).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<HabitGoal>(entity =>
+        {
+            entity.HasKey(e => e.HabitSlug);
+
+            entity.Property(e => e.HabitSlug).HasMaxLength(50);
+            entity.Property(e => e.Goal).HasMaxLength(200);
         });
 
         modelBuilder.Entity<HabitNote>(entity =>
