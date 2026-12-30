@@ -20,6 +20,10 @@ public partial class HabitPalDbContext : DbContext
 
     public virtual DbSet<BookNote> BookNotes { get; set; }
 
+    public virtual DbSet<HabitActivity> HabitActivities { get; set; }
+
+    public virtual DbSet<HabitNote> HabitNotes { get; set; }
+
     public virtual DbSet<ModelingActivity> ModelingActivities { get; set; }
 
     public virtual DbSet<SpiritualNote> SpiritualNotes { get; set; }
@@ -65,6 +69,30 @@ public partial class HabitPalDbContext : DbContext
                 .HasForeignKey(d => d.BookId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_BookNotes_Books");
+        });
+
+        modelBuilder.Entity<HabitActivity>(entity =>
+        {
+            entity.HasIndex(e => e.HabitSlug, "IX_HabitActivities_HabitSlug");
+
+            entity.Property(e => e.ActivityType).HasMaxLength(50);
+            entity.Property(e => e.CreatedAt)
+                .HasPrecision(3)
+                .HasDefaultValueSql("(sysutcdatetime())", "DF_HabitActivities_CreatedAt");
+            entity.Property(e => e.Description).HasMaxLength(200);
+            entity.Property(e => e.HabitSlug).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<HabitNote>(entity =>
+        {
+            entity.HasIndex(e => e.HabitSlug, "IX_HabitNotes_HabitSlug");
+
+            entity.Property(e => e.Category).HasMaxLength(50);
+            entity.Property(e => e.CreatedAt)
+                .HasPrecision(3)
+                .HasDefaultValueSql("(sysutcdatetime())", "DF_HabitNotes_CreatedAt");
+            entity.Property(e => e.HabitSlug).HasMaxLength(50);
+            entity.Property(e => e.Title).HasMaxLength(200);
         });
 
         modelBuilder.Entity<ModelingActivity>(entity =>

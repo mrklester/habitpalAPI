@@ -30,6 +30,8 @@ builder.Services.AddScoped<ISpiritualRepository, SpiritualRepository>();
 builder.Services.AddScoped<ISpiritualService, SpiritualService>();
 builder.Services.AddScoped<IReadingRepository, ReadingRepository>();
 builder.Services.AddScoped<IReadingService, ReadingService>();
+builder.Services.AddScoped<IHabitRepository, HabitRepository>();
+builder.Services.AddScoped<IHabitService, HabitService>();
 
 // The API won't start until the login is set up, so it can't be published without one.
 builder.Services.AddOptions<LoginOptions>()
